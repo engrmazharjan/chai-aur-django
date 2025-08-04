@@ -1,0 +1,29 @@
+{% extends 'layout.html' %} 
+
+{% block title %} 
+Chai Detail 
+{% endblock title %} 
+
+{% block content %}
+<h1>Chai Aur Django | Chai Detail {{chai.name}}</h1>
+<div
+  class="bg-blue-900 p-5 rounded-md flex flex-col items-center justify-center"
+>
+  <img
+    class="w-32 h-32 rounded-md shadow-lg"
+    src="{{ chai.image.url }}"
+    alt="{{ chai.name }}"
+  />
+  <h2 class="text-white text-2xl font-bold">{{ chai.name }}</h2>
+  <p class="text-white">{{ chai.price }}</p>
+  <p class="text-white">{{ chai.type }}</p>
+  <p class="text-white">{{ chai.date_added }}</p>
+  <p class="text-white">{{ chai.description }}</p>
+  <a
+    href="{% url 'all_chai' %}"
+    class="bg-blue-500 text-white text-center px-4 py-2 w-full mt-4 rounded-md"
+  >
+    <button>Back to All Chai</button>
+  </a>
+</div>
+{% endblock content %}
